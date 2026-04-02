@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriRent</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ SPLASH ══ -->
+<div id="screen-splash" class="screen active">
+  <div class="splash-bg"></div>
+  <div class="splash-ov"></div>
+  <div class="splash-content">
+    <span class="logo-icon">🚜</span>
+    <h1 class="splash-title">Agri<span>Rent</span></h1>
+    <p class="splash-sub">Book Farming Vehicles — Anytime, Anywhere</p>
+    <button class="btn btn-primary" onclick="goTo('screen-register')">Get Started</button>
+    <button class="btn btn-amber" onclick="goTo('screen-login')">Login</button>
+  </div>
+</div>
+
+<!-- ══ REGISTER ══ -->
+<div id="screen-register" class="screen">
+  <div class="auth-header">
+    <h1>Join <span>AgriRent!</span></h1>
+    <p>India's #1 Agricultural Vehicle Marketplace</p>
+  </div>
+  <div class="auth-body">
+    <button class="social-btn" onclick="handleSocialLogin()">
+      <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+    <div class="divider"><span>Or sign up with details</span></div>
+    <div class="form-group"><label>Full Name</label><input type="text" placeholder="Enter your full name" id="reg-name"></div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" id="reg-phone"></div>
+    <p style="font-size:13px;font-weight:700;color:var(--tm);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;">I am a...</p>
+    <div class="role-row">
+      <button class="role-btn" id="role-farmer" onclick="selectRole('farmer')">
+        <span class="rb-icon">👨‍🌾</span><span>Farmer</span><span style="font-size:11px;color:var(--tl);font-weight:400;">I want to rent</span>
+      </button>
+      <button class="role-btn" id="role-owner" onclick="selectRole('owner')">
+        <span class="rb-icon">🏭</span><span>Vehicle Owner</span><span style="font-size:11px;color:var(--tl);font-weight:400;">I want to earn</span>
+      </button>
+    </div>
+    <button class="btn btn-primary" onclick="handleRegister()">Create Account</button>
+    <p style="text-align:center;margin-top:14px;font-size:14px;color:var(--tl)">Already have an account? <a href="#" onclick="goTo('screen-login');return false;" style="color:var(--gm);font-weight:600;">Login</a></p>
+  </div>
+</div>
+
+<!-- ══ LOGIN ══ -->
+<div id="screen-login" class="screen">
+  <div class="auth-header">
+    <h1>Welcome <span>Back!</span></h1>
+    <p>Login to manage your account</p>
+  </div>
+  <div class="auth-body">
+    <button class="social-btn" onclick="handleSocialLogin()">
+      <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+    <div class="divider"><span>Or login with phone</span></div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" id="login-phone"></div>
+    <div class="form-group"><label>Password</label><input type="password" placeholder="Enter your password" id="login-pass"></div>
+    <div style="margin-bottom:18px;">
+      <p style="font-size:13px;font-weight:700;color:var(--tm);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;">Login as...</p>
+      <div class="role-row">
+        <button class="role-btn" id="login-role-farmer" onclick="selectLoginRole('farmer')"><span class="rb-icon">👨‍🌾</span><span>Farmer</span></button>
+        <button class="role-btn" id="login-role-owner" onclick="selectLoginRole('owner')"><span class="rb-icon">🏭</span><span>Vehicle Owner</span></button>
+      </div>
+    </div>
+    <button class="btn btn-primary" style="margin-bottom:10px;" onclick="handleLogin()">Login</button>
+    <p style="text-align:center;margin-top:6px;font-size:14px;color:var(--tl)">Don't have an account? <a href="#" onclick="goTo('screen-register');return false;" style="color:var(--gm);font-weight:600;">Sign Up</a></p>
+  </div>
+</div>
+
+<!-- ══ FARMER HOME ══ -->
+<div id="screen-home" class="screen">
+  <div class="topbar">
+    <button class="topbar-icon" onclick="toggleMenu()">☰</button>
+    <span class="topbar-title">🌱 AgriRent</span>
+    <button class="topbar-icon" onclick="showToast('🔔 No new notifications')">🔔</button>
+  </div>
+  <div class="page-body has-bn">
+    <div class="greeting-bar">
+      <h2 id="greeting-name">Good Morning! 👋</h2>
+      <p>Find the right vehicle for your farm today</p>
+      <button class="greeting-loc" onclick="goTo('screen-location')">📍 <span id="greeting-loc">Punjab, India</span> ›</button>
+    </div>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" placeholder="Search tractors, JCBs, harvesters..." oninput="filterVehicles(this.value)">
+    </div>
+    <div class="cat-scroll" id="catScroll"></div>
+    <p class="section-label">Available Vehicles Near You</p>
+    <div class="v-grid" id="vehiclesGrid"></div>
+  </div>
+</div>
+
+<!-- ══ VEHICLE DETAIL ══ -->
+<div id="screen-detail" class="screen">
+  <div class="detail-hero">
+    <img id="d-img" src="" alt="" onerror="this.src='';this.style.background='var(--gp)';">
+    <button class="detail-back" onclick="goBack()">←</button>
+  </div>
+  <div class="page-body has-bn">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;" id="d-name"></div>
+        <div style="font-size:13px;color:var(--am);margin-top:2px;" id="d-stars"></div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:20px;font-weight:700;color:var(--gm);" id="d-price"></div>
+        <div style="font-size:12px;color:var(--gl);font-weight:600;">✓ Available</div>
+      </div>
+    </div>
+    <div class="d-meta" id="d-meta"></div>
+    <p class="detail-desc" id="d-desc"></p>
+    <div class="owner-card-sm">
+      <div class="owner-av-sm">👨‍🌾</div>
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:15px;" id="d-owner"></div>
+        <div style="color:var(--tl);font-size:12px;">Vehicle Owner · ⭐ 4.9 rating</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="showToast('📞 Calling owner...')">Call</button>
+    </div>
+    <button class="btn btn-primary" onclick="goTo('screen-booking')">Book Now 🚜</button>
+  </div>
+</div>
+
+<!-- ══ LOCATION ══ -->
+<div id="screen-location" class="screen">
+  <div class="topbar">
+    <button class="topbar-icon" onclick="goBack()">←</button>
+    <span class="topbar-title">📍 Location</span>
+    <span></span>
+  </div>
+  <div class="page-body has-bn">
+    <h2 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:18px;">Set Your Location</h2>
+    <div class="map-ph"><div class="map-pin">📍</div><div class="map-lbl">Your Farm</div></div>
+    <div class="loc-opt selected" id="loc-cur" onclick="selectLoc('cur')">
+      <div class="loc-dot"></div>
+      <div style="flex:1;"><strong>Use Current Location</strong><br><small style="color:var(--tl);">Using GPS automatically</small></div>
+      <span style="color:var(--tl);">›</span>
+    </div>
+    <div class="loc-opt" id="loc-man" onclick="selectLoc('man')">
+      <div class="loc-dot" style="background:var(--am);"></div>
+      <div style="flex:1;"><input type="text" id="manual-loc" placeholder="Type your location..." style="border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;width:100%;background:transparent;font-weight:500;"></div>
+      <span style="color:var(--tl);">›</span>
+    </div>
+    <br>
+    <button class="btn btn-primary" onclick="confirmLocation()">Confirm Location</button>
+  </div>
+</div>
+
+<!-- ══ BOOKING ══ -->
+<div id="screen-booking" class="screen">
+  <div class="topbar">
+    <button class="topbar-icon" onclick="goBack()">←</button>
+    <span class="topbar-title">📅 Book Vehicle</span>
+    <span></span>
+  </div>
+  <div class="page-body has-bn">
+    <h2 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:18px;">Booking Details</h2>
+    <div class="bk-card"><h3>📅 Select Date</h3><input type="date" class="d-input" id="booking-date"></div>
+    <div class="bk-card">
+      <h3>⏱ Duration</h3>
+      <div class="hrs-row">
+        <span style="font-size:15px;font-weight:600;">Hours Required</span>
+        <div class="hrs-ctrl">
+          <button class="hrs-btn minus" onclick="changeHours(-1)">−</button>
+          <span style="font-size:17px;font-weight:700;min-width:22px;text-align:center;" id="hrs-val">4</span>
+          <button class="hrs-btn plus" onclick="changeHours(1)">+</button>
+          <span style="color:var(--tl);font-size:13px;">hrs</span>
+        </div>
+      </div>
+    </div>
+    <div class="bk-card"><h3>📍 Delivery Address</h3><input type="text" class="d-input" placeholder="Enter farm address" id="delivery-loc" value="Village Farm, Punjab"></div>
+    <div class="cost-row">
+      <span style="font-size:16px;font-weight:600;">Total Cost</span>
+      <span class="cost-val" id="total-cost">₹2,000</span>
+    </div>
+    <button class="btn btn-primary" onclick="proceedToPayment()">Proceed to Payment →</button>
+  </div>
+</div>
+
+<!-- ══ PAYMENT ══ -->
+<div id="screen-payment" class="screen">
+  <div class="topbar">
+    <button class="topbar-icon" onclick="goBack()">←</button>
+    <span class="topbar-title">💳 Payment</span>
+    <span></span>
+  </div>
+  <div class="page-body has-bn">
+    <h2 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:18px;">Secure Payment 🔒</h2>
+    <div class="pay-methods">
+      <button class="pay-m selected" id="pay-upi" onclick="selectPay('upi')">📱 UPI</button>
+      <button class="pay-m" id="pay-card" onclick="selectPay('card')">💳 Card</button>
+    </div>
+    <div id="upi-sec"><div class="bk-card"><h3>UPI ID</h3><input type="text" class="d-input" placeholder="yourname@upi" id="upi-id"></div></div>
+    <div id="card-sec" style="display:none;">
+      <div class="bk-card">
+        <h3>Card Details</h3>
+        <input type="text" class="d-input" placeholder="Card Number" style="margin-bottom:10px;" id="card-num">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+          <input type="text" class="d-input" placeholder="MM/YY">
+          <input type="text" class="d-input" placeholder="CVV">
+        </div>
+      </div>
+    </div>
+    <div class="bk-card">
+      <h3>Order Summary</h3>
+      <div class="sum-row"><span>Vehicle</span><span id="pay-veh">—</span></div>
+      <div class="sum-row"><span>Duration</span><span id="pay-dur">—</span></div>
+      <div class="sum-row"><span>Rate</span><span id="pay-rate">—</span></div>
+      <div class="sum-row"><span><strong>Total</strong></span><span id="pay-total"><strong>—</strong></span></div>
+    </div>
+    <button class="btn btn-primary" onclick="processPayment()">Pay Now 🔒</button>
+  </div>
+</div>
+
+<!-- ══ CONFIRM ══ -->
+<div id="screen-confirm" class="screen">
+  <div class="topbar">
+    <button class="topbar-icon" onclick="goTo('screen-home')">✕</button>
+    <span class="topbar-title">✅ Confirmed</span>
+    <span></span>
+  </div>
+  <div class="page-body has-bn" style="text-align:center;padding-top:24px;">
+    <div class="conf-icon">✅</div>
+    <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--gd);margin-bottom:6px;">Booking Confirmed!</div>
+    <div style="color:var(--tl);font-size:14px;margin-bottom:24px;">Owner will contact you shortly.</div>
+    <div class="conf-card">
+      <div class="conf-row"><span style="font-size:16px;width:22px;">🎫</span><div><div style="font-size:11px;color:var(--tl);margin-bottom:2px;">Booking ID</div><span class="bid" id="conf-id"></span></div></div>
+      <div class="conf-row"><span style="font-size:16px;width:22px;">🚜</span><div><div style="font-size:11px;color:var(--tl);margin-bottom:2px;">Vehicle</div><div style="font-weight:600;" id="conf-veh"></div></div></div>
+      <div class="conf-row"><span style="font-size:16px;width:22px;">📅</span><div><div style="font-size:11px;color:var(--tl);margin-bottom:2px;">Date</div><div style="font-weight:600;" id="conf-date"></div></div></div>
+      <div class="conf-row"><span style="font-size:16px;width:22px;">⏱</span><div><div style="font-size:11px;color:var(--tl);margin-bottom:2px;">Duration</div><div style="font-weight:600;" id="conf-dur"></div></div></div>
+      <div class="conf-row"><span style="font-size:16px;width:22px;">📍</span><div><div style="font-size:11px;color:var(--tl);margin-bottom:2px;">Location</div><div style="font-weight:600;" id="conf-loc"></div></div></div>
+      <div class="conf-row"><span style="font-size:16px;width:22px;">💰</span><div><div style="font-size:11px;color:var(--tl);margin-bottom:2px;">Amount Paid</div><div style="font-weight:700;color:var(--gm);font-size:17px;" id="conf-amt"></div></div></div>
+    </div>
+    <button class="btn btn-primary" style="margin-bottom:10px;" onclick="goTo('screen-farmer-bookings')">View My Bookings</button>
+    <button class="btn btn-outline" onclick="goTo('screen-home')">Back to Home</button>
+  </div>
+</div>
+
+<!-- ══ FARMER BOOKINGS ══ -->
+<div id="screen-farmer-bookings" class="screen">
+  <div class="topbar">
+    <button class="topbar-icon" onclick="toggleMenu()">☰</button>
+    <span class="topbar-title">📋 My Bookings</span>
+    <button class="topbar-icon" onclick="showToast('🔔 No notifications')">🔔</button>
+  </div>
+  <div class="page-body has-bn">
+    <div style="background:linear-gradient(135deg,var(--gd),var(--gm));border-radius:18px;padding:20px;text-align:center;color:#fff;margin-bottom:16px;">
+      <div style="font-size:44px;margin-bottom:6px;">👨‍🌾</div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;" id="fb-name">Ramesh Kumar</div>
+      <div style="opacity:.75;font-size:13px;" id="fb-sub">+91 98765 43210 · Farmer</div>
+    </div>
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="switchFarmerTab('upcoming',this)">Upcoming</button>
+      <button class="tab-btn" onclick="switchFarmerTab('history',this)">History</button>
+      <button class="tab-btn" onclick="switchFarmerTab('spent',this)">Total Spent</button>
+    </div>
+    <div id="farmer-bk-list"></div>
+    <button class="pf-btn" onclick="showToast('✏️ Edit profile — coming soon!')"><span>✏️</span> Edit Profile</button>
+    <button class="pf-btn" style="color:var(--am);" onclick="handleLogout()"><span>🚪</span> Logout</button>
+  </div>
+</div>
+<!-- ══ OWNER DASHBOARD ══ -->
+<div id="screen-owner-home" class="screen">
+  <div class="topbar-owner">
+    <button class="topbar-icon" onclick="toggleOwnerMenu()">☰</button>
+    <span class="topbar-title">🏭 Owner Dashboard</span>
+    <button class="topbar-icon" style="position:relative;" onclick="goTo('screen-owner-requests')">
+      🔔<span class="badge-dot"></span>
+    </button>
+  </div>
+  <div style="background:#f5ede4;min-height:100vh;">
+    <div class="owner-header">
+      <div class="owner-header-content">
+        <div class="owner-avatar-lg">🏭</div>
+        <h2 id="owner-greeting-name">Vijay Singh</h2>
+        <p id="owner-greeting-sub">Vehicle Owner , India</p>
+        <span class="owner-badge">⭐ 4.9 Rating · Verified Owner</span>
+      </div>
+    </div>
+    <div class="page-body has-bn" style="margin-top:-16px;">
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-val" id="stat-vehicles">3</div><div class="stat-lbl">Vehicles</div></div>
+        <div class="stat-card"><div class="stat-val amber" id="stat-bookings">12</div><div class="stat-lbl">Bookings</div></div>
+        <div class="stat-card"><div class="stat-val" id="stat-rating">4.9⭐</div><div class="stat-lbl">Rating</div></div>
+      </div>
+      <div class="earning-card">
+        <h3>Total Earnings</h3>
+        <div class="earning-amount" id="owner-total-earn">₹48,500</div>
+        <div class="earning-meta">This month · Updated just now</div>
+        <div class="earning-breakdown">
+          <div class="eb-item"><div class="eb-val">₹18,200</div><div class="eb-lbl">This Week</div></div>
+          <div class="eb-item"><div class="eb-val">₹6,400</div><div class="eb-lbl">Today</div></div>
+        </div>
+      </div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <p class="owner-section-title" style="margin-bottom:0;">My Vehicles</p>
+        <button class="btn btn-primary btn-sm" onclick="openAddVehicleModal()" style="margin:0;">+ Add New</button>
+      </div>
+      <div id="owner-vehicles-list"></div>
+      <p class="owner-section-title">Pending Requests</p>
+      <div id="owner-pending-preview"></div>
+      <button class="pf-btn" onclick="goTo('screen-owner-requests')"><span>📋</span> View All Requests</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ OWNER VEHICLES ══ -->
+<div id="screen-owner-vehicles" class="screen">
+  <div class="topbar-owner">
+    <button class="topbar-icon" onclick="goBack()">←</button>
+    <span class="topbar-title">🚜 My Vehicles</span>
+    <span></span>
+  </div>
+  <div class="page-body has-bn" style="background:#f5ede4;min-height:100vh;padding-top:18px;">
+    <button class="add-vehicle-btn" onclick="openAddVehicleModal()">➕ Add New Vehicle</button>
+    <div id="owner-all-vehicles"></div>
+  </div>
+</div>
+
+<!-- ══ OWNER REQUESTS ══ -->
+<div id="screen-owner-requests" class="screen">
+  <div class="topbar-owner">
+    <button class="topbar-icon" onclick="goBack()">←</button>
+    <span class="topbar-title">📥 Booking Requests</span>
+    <span></span>
+  </div>
+  <div class="page-body has-bn" style="background:#f5ede4;min-height:100vh;padding-top:18px;">
+    <div class="tab-row">
+      <button class="tab-btn owner-tab active" onclick="switchRequestTab('pending',this)">Pending</button>
+      <button class="tab-btn owner-tab" onclick="switchRequestTab('accepted',this)">Accepted</button>
+      <button class="tab-btn owner-tab" onclick="switchRequestTab('declined',this)">Declined</button>
+    </div>
+    <div id="requests-list"></div>
+  </div>
+</div>
+
+<!-- ══ OWNER EARNINGS ══ -->
+<div id="screen-owner-earnings" class="screen">
+  <div class="topbar-owner">
+    <button class="topbar-icon" onclick="goBack()">←</button>
+    <span class="topbar-title">💰 Earnings</span>
+    <span></span>
+  </div>
+  <div class="page-body has-bn" style="background:#f5ede4;min-height:100vh;padding-top:18px;">
+    <div class="earning-card" style="margin-bottom:16px;">
+      <h3>Total Earnings</h3>
+      <div class="earning-amount">₹48,500</div>
+      <div class="earning-meta">All time earnings</div>
+      <div class="earning-breakdown">
+        <div class="eb-item"><div class="eb-val">₹18,200</div><div class="eb-lbl">This Week</div></div>
+        <div class="eb-item"><div class="eb-val">₹6,400</div><div class="eb-lbl">Today</div></div>
+      </div>
+    </div>
+    <p class="owner-section-title">Transaction History</p>
+    <div id="earnings-list"></div>
+  </div>
+</div>
+
+<!-- ══ OWNER PROFILE ══ -->
+<div id="screen-owner-profile" class="screen">
+  <div class="topbar-owner">
+    <button class="topbar-icon" onclick="goBack()">←</button>
+    <span class="topbar-title">👤 My Profile</span>
+    <span></span>
+  </div>
+  <div class="page-body has-bn" style="background:#f5ede4;min-height:100vh;padding-top:18px;">
+    <div style="background:linear-gradient(135deg,#7a3a00,var(--am));border-radius:18px;padding:24px;text-align:center;color:#fff;margin-bottom:16px;">
+      <div style="font-size:52px;margin-bottom:8px;">🏭</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;" id="owner-prof-name">Vijay Singh</div>
+      <div style="opacity:.75;font-size:13px;" id="owner-prof-sub">+91 87654 32109 · Vehicle Owner</div>
+      <div style="margin-top:10px;display:flex;justify-content:center;gap:16px;">
+        <div style="text-align:center;"><div style="font-size:18px;font-weight:700;">3</div><div style="opacity:.7;font-size:11px;">Vehicles</div></div>
+        <div style="width:1px;background:rgba(255,255,255,.3);"></div>
+        <div style="text-align:center;"><div style="font-size:18px;font-weight:700;">12</div><div style="opacity:.7;font-size:11px;">Bookings</div></div>
+        <div style="width:1px;background:rgba(255,255,255,.3);"></div>
+        <div style="text-align:center;"><div style="font-size:18px;font-weight:700;">4.9⭐</div><div style="opacity:.7;font-size:11px;">Rating</div></div>
+      </div>
+    </div>
+    <p class="owner-section-title">Settings</p>
+    <div class="toggle-row"><div><div class="toggle-label">Availability Status</div><div class="toggle-sub">Accept new bookings</div></div><button class="toggle on" id="avail-toggle" onclick="toggleAvail()"></button></div>
+    <div class="toggle-row"><div><div class="toggle-label">Instant Booking</div><div class="toggle-sub">Auto-accept requests</div></div><button class="toggle off" id="instant-toggle" onclick="toggleInstant()"></button></div>
+    <div class="toggle-row"><div><div class="toggle-label">SMS Notifications</div><div class="toggle-sub">Get alerts on new requests</div></div><button class="toggle on" id="sms-toggle" onclick="toggleSms()"></button></div>
+    <br>
+    <p class="owner-section-title">Customer Reviews</p>
+    <div id="owner-reviews"></div>
+    <button class="pf-btn" onclick="showToast('✏️ Edit profile — coming soon!')"><span>✏️</span> Edit Profile</button>
+    <button class="pf-btn" onclick="showToast('🆘 Support will contact you!')"><span>💬</span> Help & Support</button>
+    <button class="pf-btn" style="color:var(--am);" onclick="handleLogout()"><span>🚪</span> Logout</button>
+  </div>
+</div>
+
+<!-- ══ FARMER BOTTOM NAV ══ -->
+<nav class="bottom-nav" id="farmerNav">
+  <button class="nav-item active" id="fn-home" onclick="farmerNav('screen-home','fn-home')"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+  <button class="nav-item" id="fn-search" onclick="farmerNav('screen-home','fn-search')"><span class="nav-icon">🔍</span><span class="nav-label">Search</span></button>
+  <button class="nav-item" id="fn-loc" onclick="farmerNav('screen-location','fn-loc')"><span class="nav-icon">📍</span><span class="nav-label">Location</span></button>
+  <button class="nav-item" id="fn-bk" onclick="farmerNav('screen-farmer-bookings','fn-bk')"><span class="nav-icon">📋</span><span class="nav-label">Bookings</span></button>
+</nav>
+
+<!-- ══ OWNER BOTTOM NAV ══ -->
+<nav class="bottom-nav" id="ownerNav">
+  <button class="owner-nav-item active" id="on-home" onclick="ownerNav('screen-owner-home','on-home')"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></button>
+  <button class="owner-nav-item" id="on-vehicles" onclick="ownerNav('screen-owner-vehicles','on-vehicles')"><span class="nav-icon">🚜</span><span class="nav-label">Vehicles</span></button>
+  <button class="owner-nav-item" id="on-requests" onclick="ownerNav('screen-owner-requests','on-requests')"><span class="nav-icon">📥</span><span class="nav-label">Requests</span></button>
+  <button class="owner-nav-item" id="on-earnings" onclick="ownerNav('screen-owner-earnings','on-earnings')"><span class="nav-icon">💰</span><span class="nav-label">Earnings</span></button>
+  <button class="owner-nav-item" id="on-profile" onclick="ownerNav('screen-owner-profile','on-profile')"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></button>
+</nav>
+
+<!-- ══ TOAST ══ -->
+<div id="toast"></div>
+
+<!-- ══ FARMER MENU ══ -->
+<div class="modal-ov" id="farmerMenu" onclick="closeOutside(event,'farmerMenu')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+      <div style="font-size:38px;">👨‍🌾</div>
+      <div><div style="font-weight:700;font-size:16px;" id="fmenu-name">Ramesh Kumar</div><div style="color:var(--tl);font-size:13px;" id="fmenu-phone">+91 98765 43210 · Farmer</div></div>
+    </div>
+    <button class="pf-btn" onclick="closeModal('farmerMenu');farmerNav('screen-home','fn-home')"><span>🏠</span> Home</button>
+    <button class="pf-btn" onclick="closeModal('farmerMenu');farmerNav('screen-farmer-bookings','fn-bk')"><span>📋</span> My Bookings</button>
+    <button class="pf-btn" onclick="closeModal('farmerMenu');farmerNav('screen-location','fn-loc')"><span>📍</span> Location</button>
+    <button class="pf-btn" onclick="closeModal('farmerMenu');showToast('💬 Support will contact you!')"><span>💬</span> Help & Support</button>
+    <button class="pf-btn" style="color:var(--am);" onclick="closeModal('farmerMenu');handleLogout()"><span>🚪</span> Logout</button>
+  </div>
+</div>
+
+<!-- ══ OWNER MENU ══ -->
+<div class="modal-ov" id="ownerMenu" onclick="closeOutside(event,'ownerMenu')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+      <div style="font-size:38px;">🏭</div>
+      <div><div style="font-weight:700;font-size:16px;" id="omenu-name">Vijay Singh</div><div style="color:var(--tl);font-size:13px;" id="omenu-phone">+91 87654 32109 · Vehicle Owner</div></div>
+    </div>
+    <button class="pf-btn" onclick="closeModal('ownerMenu');ownerNav('screen-owner-home','on-home')"><span>🏠</span> Dashboard</button>
+    <button class="pf-btn" onclick="closeModal('ownerMenu');ownerNav('screen-owner-vehicles','on-vehicles')"><span>🚜</span> My Vehicles</button>
+    <button class="pf-btn" onclick="closeModal('ownerMenu');ownerNav('screen-owner-requests','on-requests')"><span>📥</span> Booking Requests</button>
+    <button class="pf-btn" onclick="closeModal('ownerMenu');ownerNav('screen-owner-earnings','on-earnings')"><span>💰</span> Earnings</button>
+    <button class="pf-btn" onclick="closeModal('ownerMenu');ownerNav('screen-owner-profile','on-profile')"><span>👤</span> Profile</button>
+    <button class="pf-btn" style="color:var(--am);" onclick="closeModal('ownerMenu');handleLogout()"><span>🚪</span> Logout</button>
+  </div>
+</div>
+
+<!-- ══ ADD VEHICLE MODAL ══ -->
+<div class="modal-ov" id="addVehicleModal" onclick="closeOutside(event,'addVehicleModal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:18px;">Add New Vehicle</h3>
+    <div class="form-group"><label>Vehicle Name</label><input type="text" id="av-name" placeholder="e.g. Mahindra 475 DI Tractor"></div>
+    <div class="form-group"><label>Vehicle Type</label>
+      <select id="av-type">
+        <option value="">Select type...</option>
+        <option>Tractor</option><option>JCB / Backhoe</option><option>Combine Harvester</option><option>Borewell Machine</option><option>Rotavator</option><option>Mini Excavator</option><option>Other</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Rate per Hour (₹)</label><input type="number" id="av-rate" placeholder="e.g. 500"></div>
+    <div class="form-group"><label>Location / Village</label><input type="text" id="av-loc" placeholder="e.g. Ludhiana, Punjab"></div>
+    <div class="form-group"><label>Description</label><input type="text" id="av-desc" placeholder="Brief description of the vehicle"></div>
+    <button class="btn btn-amber" onclick="addVehicle()" style="margin-bottom:10px;">Add Vehicle</button>
+    <button class="btn btn-outline" onclick="closeModal('addVehicleModal')">Cancel</button>
+  </div>
+</div>
+
+<script src="script.js "></script>
+</body>
+</html>
